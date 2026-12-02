@@ -133,7 +133,7 @@ def db_sms_table_message_insert_column_list(row: sqlite3.Row) -> list:
 
 
 def db_sms_table_handle_insert_data_list(
-    row: sqlite3.Row, handle_id_in_row: int
+    row: sqlite3.Row, handle_id_in_row: int, other_handle_id_in_row: int
 ) -> list:
     list_temp = list()
     keys = row.keys()
@@ -145,6 +145,10 @@ def db_sms_table_handle_insert_data_list(
             temp_str = sql_value_gen(
                 db_sms_table_message_datatype_mapping, key, handle_id_in_row
             )
+        elif "other_handle" == key:
+            temp_str = sql_value_gen(
+                db_sms_table_message_datatype_mapping, key, other_handle_id_in_row
+            )
         else:
             temp_str = sql_value_gen(
                 db_sms_table_message_datatype_mapping, key, row[key]
@@ -154,10 +158,15 @@ def db_sms_table_handle_insert_data_list(
 
 
 def db_sms_table_message_insert(
-    cursor: sqlite3.Cursor, row_data: sqlite3.Row, handle_id_in_row: int
+    cursor: sqlite3.Cursor,
+    row_data: sqlite3.Row,
+    handle_id_in_row: int,
+    other_handle_id_in_row: int,
 ) -> list:
     list_column_names = db_sms_table_message_insert_column_list(row_data)
-    list_row_values = db_sms_table_handle_insert_data_list(row_data, handle_id_in_row)
+    list_row_values = db_sms_table_handle_insert_data_list(
+        row_data, handle_id_in_row, other_handle_id_in_row
+    )
     sql = 'INSERT INTO "message" ({}) VALUES ({});'.format(
         ", ".join(list_column_names),
         ", ".join(list_row_values),
@@ -166,7 +175,7 @@ def db_sms_table_message_insert(
 
 
 def db_sms_table_message_update_data_list(
-    row: sqlite3.Row, handle_id_in_row: int
+    row: sqlite3.Row, handle_id_in_row: int, other_handle_id_in_row: int
 ) -> list:
     list_temp = list()
     keys = row.keys()
@@ -179,6 +188,13 @@ def db_sms_table_message_update_data_list(
                 key,
                 sql_value_gen(
                     db_sms_table_message_datatype_mapping, key, handle_id_in_row
+                ),
+            )
+        elif "other_handle" == key:
+            str_temp = '"{}"={}'.format(
+                key,
+                sql_value_gen(
+                    db_sms_table_message_datatype_mapping, key, other_handle_id_in_row
                 ),
             )
         else:
@@ -194,8 +210,11 @@ def db_sms_table_message_update(
     msg_row_id: int,
     row_data: sqlite3.Row,
     handle_id_in_msg: int,
+    other_handle_id_in_msg: int,
 ) -> list:
-    list_str_update = db_sms_table_message_update_data_list(row_data, handle_id_in_msg)
+    list_str_update = db_sms_table_message_update_data_list(
+        row_data, handle_id_in_msg, other_handle_id_in_msg
+    )
     sql = 'UPDATE "message" SET {} WHERE "ROWID"={};'.format(
         ", ".join(list_str_update), msg_row_id
     )

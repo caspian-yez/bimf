@@ -183,6 +183,14 @@ def process_one_message(
     dict_msg["db_sms_msg_handle_row"] = get_db_sms_handle_by_handle_id(
         db_sms_cursor, db_sms_row["handle_id"]
     )
+
+    if 0 != db_sms_row["other_handle"]:
+        dict_msg["db_sms_msg_other_handle_row"] = get_db_sms_handle_by_handle_id(
+            db_sms_cursor, db_sms_row["other_handle"]
+        )
+    else:
+        dict_msg["db_sms_msg_other_handle_row"] = list()
+
     if 1 == len(chat_msg_join_rows):
         for chat_msg_join_row in chat_msg_join_rows:
             dict_msg["db_sms_chat_row"] = get_db_sms_chat(
@@ -279,7 +287,10 @@ def insert_or_update_table_handle(
 
 
 def insert_or_update_table_msg(
-    db_sms_cursor: sqlite3.Cursor, msg_row_data: sqlite3.Row, handle_id_in_row: int
+    db_sms_cursor: sqlite3.Cursor,
+    msg_row_data: sqlite3.Row,
+    handle_id_in_row: int,
+    other_handle_id_in_row: int,
 ):
     db_sms_table_msg_rows = db_sms_table_message_match_by_guid(
         db_sms_cursor, msg_row_data["guid"]
@@ -292,11 +303,17 @@ def insert_or_update_table_msg(
     if 1 == len(db_sms_table_msg_rows):
         for row in db_sms_table_msg_rows:
             db_sms_table_message_update(
-                db_sms_cursor, row["ROWID"], msg_row_data, handle_id_in_row
+                db_sms_cursor,
+                row["ROWID"],
+                msg_row_data,
+                handle_id_in_row,
+                other_handle_id_in_row,
             )
             return row["ROWID"]
     elif 0 == len(db_sms_table_msg_rows):
-        db_sms_table_message_insert(db_sms_cursor, msg_row_data, handle_id_in_row)
+        db_sms_table_message_insert(
+            db_sms_cursor, msg_row_data, handle_id_in_row, other_handle_id_in_row
+        )
         return db_sms_cursor.lastrowid
     return -1
 
@@ -482,17 +499,24 @@ def migrate_one_message(
     path_target: str,
 ):
     handle_row_id_in_msg = -1
+    other_handle_row_id_in_msg = 0
     msg_row_id = -1
     list_sms_attach_row_id = list()
     chat_row_id = -1
 
-    # table handle
+    # handle_id in msg
     for handle_row in msg["db_sms_msg_handle_row"]:
         handle_row_id_in_msg = insert_or_update_table_handle(db_sms_cursor, handle_row)
 
+    # other_handle in msg
+    for handle_row in msg["db_sms_msg_other_handle_row"]:
+        other_handle_row_id_in_msg = insert_or_update_table_handle(
+            db_sms_cursor, handle_row
+        )
+
     for msg_row in msg["db_sms_message_row"]:
         msg_row_id = insert_or_update_table_msg(
-            db_sms_cursor, msg_row, handle_row_id_in_msg
+            db_sms_cursor, msg_row, handle_row_id_in_msg, other_handle_row_id_in_msg
         )
 
     for attach_row in msg["db_sms_attachment_rows"]:
