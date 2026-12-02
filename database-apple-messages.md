@@ -368,7 +368,7 @@ CREATE TABLE "message" (
 |`attributedBody`   |Apple's streamtyped data containing message text.  |
 |`version`  |TODO   |
 |`type`     |TODO   |
-|`service`  |`SMS`, `iMessage` or `RCS`.    |
+|`service`  |`SMS`, `RCS`, `iMessage` or `iMessageLite`.    |
 |`account`  |TODO   |
 |`account_guid` |TODO   |
 |`error`    |TODO   |
@@ -398,10 +398,10 @@ CREATE TABLE "message" (
 |`is_audio_message`     |1 = audio message, 0 = not audio message.  |
 |`is_played`    |1 = played, 0 = not played.    |
 |`date_played`  |Cocoa timestamp in nanoseconds |
-|`item_type`    |TODO   |
+|`item_type`    |0: message, 1: group action, 2: group name change (group_title), 3: group avatar/icon/background change, 4: share my location (outgoing)  |
 |`other_handle` |A secondary foreign key referencing handle.ROWID to identify the target or affected participant in non-standard message events.    |
-|`group_title`  |TODO   |
-|`group_action_type`    |TODO   |
+|`group_title`  |group title    |
+|`group_action_type`    |when item_type is 1, 0: add, 1: remove. when item_type is 3, 0: participant left, 1: group icon changed, 2: group icon removed, 4: chat background changed, 6: chat background removed |
 |`share_status` |TODO   |
 |`share_direction`  |TODO   |
 |`is_expirable` |TODO   |
