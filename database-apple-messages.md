@@ -399,7 +399,7 @@ CREATE TABLE "message" (
 |`is_played`    |1 = played, 0 = not played.    |
 |`date_played`  |Cocoa timestamp in nanoseconds |
 |`item_type`    |TODO   |
-|`other_handle` |TODO   |
+|`other_handle` |A secondary foreign key referencing handle.ROWID to identify the target or affected participant in non-standard message events.    |
 |`group_title`  |TODO   |
 |`group_action_type`    |TODO   |
 |`share_status` |TODO   |
