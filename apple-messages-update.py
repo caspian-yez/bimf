@@ -22,8 +22,9 @@ def update_table_message(
     if 0 != row["date_delivered"] and 1000000000 > row["date_delivered"]:
         key_value_needs_update["date_delivered"] = row["date_delivered"] * 1000000000
 
-    if row["destination_caller_id"] is None:
-        key_value_needs_update["destination_caller_id"] = default_number
+    if "destination_caller_id" in row.keys():
+        if row["destination_caller_id"] is None:
+            key_value_needs_update["destination_caller_id"] = default_number
 
     if 0 != len(key_value_needs_update):
         db_sms_table_message_update_old_data_format(
@@ -32,6 +33,9 @@ def update_table_message(
 
 
 def update_table_chat_message_join(db_sms_cursor: sqlite3.Cursor, row: sqlite3.Row):
+    if "message_date" not in row.keys():
+        return
+
     if 0 != row["message_date"] and 1000000000 > row["message_date"]:
         db_sms_table_chat_message_join_update_message_date(
             db_sms_cursor,
