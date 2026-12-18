@@ -38,35 +38,113 @@ CREATE TABLE "attachment" (
 );
 ```
 
-|Column |Description    |
-|-------|---------------|
-|`ROWID`    |Primary key for attachment info.   |
-|`guid`     |GUID for attachment info.  |
-|`created_date` | Cocoa timestamp in seconds.   |
-|`start_date`   | Cocoa timestamp in seconds.   |
-|`filename` |Filename with absolute path.   |
-|`uti`      |Apple's Uniform Type Identifier.   |
-|`mime_type`    |A media type (formerly known as a Multipurpose Internet Mail Extensions).  |
-|`transfer_state`   |TODO   |
-|`is_outgoing`  |1 = outgoing, 0 = not outgoing.    |
-|`user_info`    |TODO   |
-|`transfer_name`    |The real filename without path.    |
-|`total_bytes`  |File size. |
-|`is_sticker`   |TODO   |
-|`sticker_user_info`    |TODO   |
-|`attribution_info`     |TODO   |
-|`hide_attachment`      |TODO   |
-|`ck_sync_state`        |TODO   |
-|`ck_server_change_token_blob`  |TODO   |
-|`ck_record_id`     |TODO   |
-|`original_guid`    |Original GUID. Guess: the `guid` in older database, the latest `guid` format is `at_*_guid`.   |
-|`sr_ck_record_id`  |TODO   |
-|`sr_ck_sync_state` |TODO   |
-|`sr_ck_server_change_token_blob`   |TODO   |
-|`is_commsafety_sensitive`  |TODO   |
-|`emoji_image_content_identifier`   |TODO   |
-|`emoji_image_short_description`    |TODO   |
-|`preview_generation_state` |TODO   |
+## `ROWID`
+
+Primary key for attachment info.
+
+## `guid`
+
+GUID for attachment info.
+
+## `created_date`
+
+Cocoa timestamp in seconds.
+
+## `start_date`
+
+Cocoa timestamp in seconds.
+
+## `filename`
+
+Filename with absolute path.
+
+## `uti`
+
+Apple's Uniform Type Identifier.
+
+## `mime_type`
+
+A media type (formerly known as a Multipurpose Internet Mail Extensions).
+
+## `transfer_state`
+
+TODO
+
+## `is_outgoing`
+
+1 = outgoing, 0 = not outgoing.
+
+## `user_info`
+
+TODO
+
+## `transfer_name`
+
+The real filename without path.
+
+## `total_bytes`
+
+File size.
+
+## `is_sticker`
+
+TODO
+
+## `sticker_user_info`
+
+TODO
+
+## `attribution_info`
+
+TODO
+
+## `hide_attachment`
+
+TODO
+
+## `ck_sync_state`
+
+TODO
+
+## `ck_server_change_token_blob`
+
+TODO
+
+## `ck_record_id`
+
+TODO
+
+## `original_guid`
+
+Original GUID. Guess: the `guid` in older database, the latest `guid` format is `at_*_guid`.
+
+## `sr_ck_record_id`
+
+TODO
+
+## `sr_ck_sync_state`
+
+TODO
+
+## `sr_ck_server_change_token_blob`
+
+TODO
+
+## `is_commsafety_sensitive`
+
+TODO
+
+## `emoji_image_content_identifier`
+
+TODO
+
+## `emoji_image_short_description`
+
+TODO
+
+## `preview_generation_state`
+
+TODO
 
 # table `chat`
 
@@ -108,41 +186,137 @@ CREATE TABLE chat (
 );
 ```
 
-|Column |Description    |
-|-------|---------------|
-|`ROWID`    |Primary key for chat info. |
-|`guid`     |GUID for chat info. |
-|`style`    |TODO   |
-|`state`    |TODO   |
-|`account_id`   | Account GUID. |
-|`properties`   |TODO   |
-|`chat_identifier`  |TODO   |
-|`service_name` |Service type: `SMS`, `iMessage` or `RCS`.   |
-|`room_name`    |TODO   |
-|`account_login`    |The account used for this message. |
-|`is_archived`  |TODO   |
-|`last_addressed_handle`    |The last addressed phone number.   |
-|`display_name` |TODO   |
-|`group_id` |GUID for group.    |
-|`is_filtered`  |TODO   |
-|`successful_query` |TODO   |
-|`engram_id`    |TODO   |
-|`server_change_token`  |TODO   |
-|`ck_sync_state`    |TODO   |
-|`last_read_message_timestamp`  |TODO   |
-|`ck_record_system_property_blob`   |TODO   |
-|`original_group_id`    |TODO   |
-|`sr_server_change_token`   |TODO   |
-|`sr_ck_sync_state` |TODO   |
-|`cloudkit_record_id`   |TODO   |
-|`sr_cloudkit_record_id`    |TODO   |
-|`last_addressed_sim_id`    |TODO   |
-|`is_blackholed`    |TODO   |
-|`syndication_date` |TODO   |
-|`syndication_type` |TODO   |
-|`is_recovered`     |TODO   |
-|`is_deleting_incoming_messages`    |TODO   |
-|`is_pending_review`    |TODO   |
+## `ROWID`
+
+Primary key for chat info.
+
+## `guid`
+
+GUID for chat info.
+
+## `style`
+
+TODO
+
+## `state`
+
+TODO
+
+## `account_id`
+
+Account GUID.
+
+## `properties`
+
+TODO
+
+## `chat_identifier`
+
+TODO
+
+## `service_name`
+
+Service type: `SMS`, `iMessage` or `RCS`.
+
+## `room_name`
+
+TODO
+
+## `account_login`
+
+The account used for this message.
+
+## `is_archived`
+
+TODO
+
+## `last_addressed_handle`
+
+The last addressed phone number.
+
+## `display_name`
+
+TODO
+
+## `group_id`
+
+GUID for group.
+
+## `is_filtered`
+
+TODO
+
+## `successful_query`
+
+TODO
+
+## `engram_id`
+
+TODO
+
+## `server_change_token`
+
+TODO
+
+## `ck_sync_state`
+
+TODO
+
+## `last_read_message_timestamp`
+
+TODO
+
+## `ck_record_system_property_blob`
+
+TODO
+
+## `original_group_id`
+
+TODO
+
+## `sr_server_change_token`
+
+TODO
+
+## `sr_ck_sync_state`
+
+TODO
+
+## `cloudkit_record_id`
+
+TODO
+
+## `sr_cloudkit_record_id`
+
+TODO
+
+## `last_addressed_sim_id`
+
+TODO
+
+## `is_blackholed`
+
+TODO
+
+## `syndication_date`
+
+TODO
+
+## `syndication_type`
+
+TODO
+
+## `is_recovered`
+
+TODO
+
+## `is_deleting_incoming_messages`
+
+TODO
+
+## `is_pending_review`
+
+TODO
 
 # table `chat_handle_join`
 
@@ -154,10 +328,13 @@ CREATE TABLE chat_handle_join (
 );
 ```
 
-|Column |Description    |
-|-------|---------------|
-|`chat_id`      |Table `chat.ROWID`     |
-|`handle_id`    |Table `handle.ROWID`   |
+## `chat_id`
+
+Table `chat` column `ROWID`.
+
+## `handle_id`
+
+Table `handle` column `ROWID`.
 
 This table records `handle.ROWID`s in a `chat.ROWID`.
 
@@ -172,12 +349,21 @@ CREATE TABLE chat_lookup (
 );
 ```
 
-|Column |Description    |
-|-------|---------------|
-|identifier |TODO   |
-|domain     |TODO   |
-|chat       |Table `chat` column `ROWID` |
-|priority   |TODO   |
+## identifier
+
+TODO
+
+## domain
+
+TODO
+
+## chat
+
+Table `chat` column `ROWID`.
+
+## priority
+
+TODO
 
 # table `chat_message_join`
 
@@ -193,14 +379,29 @@ CREATE TABLE "chat_message_join" (
 );
 ```
 
-|Column |Description    |
-|-------|---------------|
-|`chat_id`      |Table `chat.ROWID`     |
-|`message_id`   |Table `message.ROWID`  |
-|`message_date` |Cocoa timestamp in nanoseconds. Cocoa timestamp in seconds in older database.  |
-|`index_state`          |TODO   |
-|`filter_action`        |TODO   |
-|`filter_sub_action`    |TODO   |
+## `chat_id`
+
+Table `chat` column `ROWID`.
+
+## `message_id`
+
+Table `message` column `ROWID`.
+
+## `message_date`
+
+Cocoa timestamp in nanoseconds. Cocoa timestamp in seconds in older database.
+
+## `index_state`
+
+TODO
+
+## `filter_action`
+
+TODO
+
+## `filter_sub_action`
+
+TODO
 
 This table records `message.ROWID`s in a `chat.ROWID`.
 
@@ -214,10 +415,13 @@ CREATE TABLE chat_service (
 );
 ```
 
-|Column |Description    |
-|-------|---------------|
-|`service`  |Service type: `SMS`, `iMessage` or `RCS`.  |
-|`chat`     |Table `chat.ROWID` |
+## `service`
+
+Service type: `SMS`, `iMessage` or `RCS`.
+
+## `chat`
+
+Table `chat` column `ROWID`.
 
 # table `handle`
 
@@ -233,14 +437,29 @@ CREATE TABLE "handle" (
 );
 ```
 
-|Column |Description    |
-|-------|---------------|
-|`ROWID`    |Primary key for handle.    |
-|`id`       |The phone number or email this handle represents.   |
-|`country`  |The country of phone number or email.   |
-|`service`  |The service of phone number or email, `SMS`, `iMessage` or `RCS`.  |
-|`uncanonicalized_id`   |Uncanonical form of the phone number or email. |
-|`person_centric_id`    |TODO   |
+## `ROWID`
+
+Primary key for handle.
+
+## `id`
+
+The phone number or email this handle represents.
+
+## `country`
+
+The country of phone number or email.
+
+## `service`
+
+The service of phone number or email, `SMS`, `iMessage` or `RCS`.
+
+## `uncanonicalized_id`
+
+Uncanonical form of the phone number or email.
+
+## `person_centric_id`
+
+TODO
 
 # table `message`
 
@@ -355,114 +574,429 @@ CREATE TABLE "message" (
 );
 ```
 
-|Column |Description    |
-|-------|---------------|
-|`ROWID`    |Primary key for message.   |
-|`guid`     |GUID for message.  |
-|`text`     |Message text.  |
-|`replace`  |TODO   |
-|`service_center`   |Service center number. Usually NULL for apple messages.    |
-|`handle_id`    |Table `handle.ROWID`. For incoming message it is the sender, for outgoing message it is the message sent to.   |
-|`subject`  |Message subject field, usually NULL.   |
-|`country`  |The country of this message, usually NULL. |
-|`attributedBody`   |Apple's streamtyped data containing message text.  |
-|`version`  |TODO   |
-|`type`     |TODO   |
-|`service`  |`SMS`, `RCS`, `iMessage` or `iMessageLite`.    |
-|`account`  |TODO   |
-|`account_guid` |TODO   |
-|`error`    |TODO   |
-|`date`             |Cocoa timestamp in nanoseconds, cocoa timestamp in seconds in older database.  |
-|`date_read`        |Cocoa timestamp in nanoseconds, cocoa timestamp in seconds in older database.  |
-|`date_delivered`   |Cocoa timestamp in nanoseconds, cocoa timestamp in seconds in older database.  |
-|`is_delivered`     |TODO, 1 = delivered.   |
-|`is_finished`      |TODO, 1 = finished.    |
-|`is_emote`     |TODO   |
-|`is_from_me`   |1 = from me, 0 = from `handle_id`. |
-|`is_empty`     |1 = empty, 0 = not empty.  |
-|`is_delayed`   |1 = delayed, 0 = not delayed.  |
-|`is_auto_reply`    |1 = auto reply, 0 = not auto reply.    |
-|`is_prepared`  |TODO   |
-|`is_read`      |1 = read, 0 = not read.    |
-|`is_system_message`    |1 = system message, 0 = not system message.    |
-|`is_sent`  |1 = sent, 0 = not sent.    |
-|`has_dd_results`   |TODO   |
-|`is_service_message`   |1 = service message, 0 = not service message.  |
-|`is_forward`   |1 = forward, 0 = not forward.  |
-|`was_downgraded`   |TODO   |
-|`is_archive`   |TODO   |
-|`cache_has_attachments`    |1 = has attachments, 0 = no attachments.   |
-|`cache_roomnames`  |TODO   |
-|`was_data_detected`    |TODO   |
-|`was_deduplicated`     |TODO   |
-|`is_audio_message`     |1 = audio message, 0 = not audio message.  |
-|`is_played`    |1 = played, 0 = not played.    |
-|`date_played`  |Cocoa timestamp in nanoseconds |
-|`item_type`    |0: message, 1: group action, 2: group name change (group_title), 3: group avatar/icon/background change, 4: share my location (outgoing)  |
-|`other_handle` |A secondary foreign key referencing handle.ROWID to identify the target or affected participant in non-standard message events.    |
-|`group_title`  |group title    |
-|`group_action_type`    |when item_type is 1, 0: add, 1: remove. when item_type is 3, 0: participant left, 1: group icon changed, 2: group icon removed, 4: chat background changed, 6: chat background removed |
-|`share_status` |TODO   |
-|`share_direction`  |TODO   |
-|`is_expirable` |TODO   |
-|`expire_state` |1 = expired, 0 = not expired.  |
-|`message_action_type`  |TODO   |
-|`message_source`   |TODO   |
-|`associated_message_guid`  |For Tapbacks/reactions/edits (not normal replies)  |
-|`associated_message_type`  |Bitmask for reaction/edit type |
-|`balloon_bundle_id`    |Identifies the iMessage "balloon"/App Message extension​ that produced a given message row. It tells the Messages app (and parsers of chat.db) how to render/handle the row, instead of treating it as plain text. The actual rich content usually lives in: payload_data, attributedBody, related attachment rows.    |
-|`payload_data` |BLOB, typedstream/plist/NSKeyedArchiver    |
-|`expressive_send_style_id` |TODO   |
-|`associated_message_range_location`    |TODO   |
-|`associated_message_range_length`      |TODO   |
-|`time_expressive_send_played`  |TODO   |
-|`message_summary_info` |TODO   |
-|`ck_sync_state`    |TODO   |
-|`ck_record_id`     |TODO   |
-|`ck_record_change_tag`     |TODO   |
-|`destination_caller_id`    |The message for which phone number if multiple SIM cards.  |
-|`sr_ck_sync_state` |TODO   |
-|`sr_ck_record_id`  |TODO   |
-|`sr_ck_record_change_tag`  |TODO   |
-|`is_corrupt`   |1 = corrupted, 0 = not corrupted.  |
-|`reply_to_guid`    |Direct parent message being replied to |
-|`sort_id`  |TODO   |
-|`is_spam`  |1 = spam, 0 = not spam.    |
-|`has_unseen_mention`   |TODO   |
-|`thread_originator_guid`   |Root message of the thread (top-level message) |
-|`thread_originator_part`   |Which part/balloon of the root message |
-|`syndication_ranges`   |TODO   |
-|`was_delivered_quietly`    |TODO   |
-|`did_notify_recipient`     |TODO   |
-|`synced_syndication_ranges`    |TODO   |
-|`date_retracted`   |TODO   |
-|`date_edited`      |TODO   |
-|`was_detonated`    |TODO   |
-|`part_count`   |TODO   |
-|`is_stewie`    |TODO   |
-|`is_kt_verified`   |TODO   |
-|`is_sos`   |TODO   |
-|`is_critical`  |TODO   |
-|`bia_reference_id` |TODO   |
-|`fallback_hash`    |TODO   |
-|`associated_message_emoji`     |TODO   |
-|`is_pending_satellite_send`    |TODO   |
-|`needs_relay`      |TODO   |
-|`schedule_type`    |TODO   |
-|`schedule_state`   |TODO   |
-|`sent_or_received_off_grid`    |TODO   |
-|`date_recovered`       |TODO   |
-|`is_time_sensitive`    |TODO   |
-|`ck_chat_id`   |TODO   |
-|`index_state`              |TODO   |
-|`filter_action`            |TODO   |
-|`filter_sub_action`        |TODO   |
-|`is_preview_sent`          |TODO   |
-|`is_preview_delivered`     |TODO   |
-|`date_preview_sent`        |TODO   |
-|`date_preview_delivered`   |TODO   |
-|`date_updated`             |TODO   |
-|`retry_count`              |TODO   |
+## `ROWID`
+
+Primary key for message.
+
+## `guid`
+
+GUID for message.
+
+## `text`
+
+Message text.
+
+## `replace`
+
+TODO
+
+## `service_center`
+
+Service center number. Usually NULL for apple messages.
+
+## `handle_id`
+
+Table `handle` column `ROWID`. For incoming message it is the sender, for outgoing message it is the message sent to.
+
+## `subject`
+
+Message subject field, usually NULL.
+
+## `country`
+
+The country of this message, usually NULL.
+
+## `attributedBody`
+
+Apple's streamtyped data containing message text.
+
+## `version`
+
+TODO
+
+## `type`
+
+TODO
+
+## `service`
+
+`SMS`, `RCS`, `iMessage` or `iMessageLite`.
+
+## `account`
+
+TODO
+
+## `account_guid`
+
+TODO
+
+## `error`
+
+TODO
+
+## `date`
+
+Cocoa timestamp in nanoseconds, cocoa timestamp in seconds in older database.
+
+## `date_read`
+
+Cocoa timestamp in nanoseconds, cocoa timestamp in seconds in older database.
+
+## `date_delivered`
+
+Cocoa timestamp in nanoseconds, cocoa timestamp in seconds in older database.
+
+## `is_delivered`
+
+TODO, 1 = delivered.
+
+## `is_finished`
+
+TODO, 1 = finished.
+
+## `is_emote`
+
+TODO
+
+## `is_from_me`
+
+1 = from me, 0 = from `handle_id`.
+
+## `is_empty`
+
+1 = empty, 0 = not empty.
+
+## `is_delayed`
+
+1 = delayed, 0 = not delayed.
+
+## `is_auto_reply`
+
+1 = auto reply, 0 = not auto reply.
+
+## `is_prepared`
+
+TODO
+
+## `is_read`
+
+1 = read, 0 = not read.
+
+## `is_system_message`
+
+1 = system message, 0 = not system message.
+
+## `is_sent`
+
+1 = sent, 0 = not sent.
+
+## `has_dd_results`
+
+TODO
+
+## `is_service_message`
+
+1 = service message, 0 = not service message.
+
+## `is_forward`
+
+1 = forward, 0 = not forward.
+
+## `was_downgraded`
+
+TODO
+
+## `is_archive`
+
+TODO
+
+## `cache_has_attachments`
+
+1 = has attachments, 0 = no attachments.
+
+## `cache_roomnames`
+
+TODO
+
+## `was_data_detected`
+
+TODO
+
+## `was_deduplicated`
+
+TODO
+
+## `is_audio_message`
+
+1 = audio message, 0 = not audio message.
+
+## `is_played`
+
+1 = played, 0 = not played.
+
+## `date_played`
+
+Cocoa timestamp in nanoseconds
+
+## `item_type`
+
+0: message, 1: group action, 2: group name change (group_title), 3: group avatar/icon/background change, 4: share my location (outgoing)
+
+## `other_handle`
+
+A secondary foreign key referencing table `handle` column `ROWID` to identify the target or affected participant in non-standard message events.
+
+## `group_title`
+
+group title
+
+## `group_action_type`
+
+when item_type is 1, 0: add, 1: remove. when item_type is 3, 0: participant left, 1: group icon changed, 2: group icon removed, 4: chat background changed, 6: chat background removed
+
+## `share_status`
+
+TODO
+
+## `share_direction`
+
+TODO
+
+## `is_expirable`
+
+TODO
+
+## `expire_state`
+
+1 = expired, 0 = not expired.
+
+## `message_action_type`
+
+TODO
+
+## `message_source`
+
+TODO
+
+## `associated_message_guid`
+
+For Tapbacks/reactions/edits (not normal replies)
+
+## `associated_message_type`
+
+Bitmask for reaction/edit type
+
+## `balloon_bundle_id`
+
+Identifies the iMessage "balloon"/App Message extension that produced a given message row. It tells the Messages app (and parsers of chat.db) how to render/handle the row, instead of treating it as plain text. The actual rich content usually lives in: `payload_data`, `attributedBody`, related attachment rows.
+
+## `payload_data`
+
+BLOB, typedstream/plist/NSKeyedArchiver
+
+## `expressive_send_style_id`
+
+TODO
+
+## `associated_message_range_location`
+
+TODO
+
+## `associated_message_range_length`
+
+TODO
+
+## `time_expressive_send_played`
+
+TODO
+
+## `message_summary_info`
+
+TODO
+
+## `ck_sync_state`
+
+TODO
+
+## `ck_record_id`
+
+TODO
+
+## `ck_record_change_tag`
+
+TODO
+
+## `destination_caller_id`
+
+The message for which phone number if multiple SIM cards.
+
+## `sr_ck_sync_state`
+
+TODO
+
+## `sr_ck_record_id`
+
+TODO
+
+## `sr_ck_record_change_tag`
+
+TODO
+
+## `is_corrupt`
+
+1 = corrupted, 0 = not corrupted.
+
+## `reply_to_guid`
+
+Direct parent message being replied to
+
+## `sort_id`
+
+TODO
+
+## `is_spam`
+
+1 = spam, 0 = not spam.
+
+## `has_unseen_mention`
+
+TODO
+
+## `thread_originator_guid`
+
+Root message of the thread (top-level message)
+
+## `thread_originator_part`
+
+Which part/balloon of the root message
+
+## `syndication_ranges`
+
+TODO
+
+## `was_delivered_quietly`
+
+TODO
+
+## `did_notify_recipient`
+
+TODO
+
+## `synced_syndication_ranges`
+
+TODO
+
+## `date_retracted`
+
+TODO
+
+## `date_edited`
+
+TODO
+
+## `was_detonated`
+
+TODO
+
+## `part_count`
+
+TODO
+
+## `is_stewie`
+
+TODO
+
+## `is_kt_verified`
+
+TODO
+
+## `is_sos`
+
+TODO
+
+## `is_critical`
+
+TODO
+
+## `bia_reference_id`
+
+TODO
+
+## `fallback_hash`
+
+TODO
+
+## `associated_message_emoji`
+
+TODO
+
+## `is_pending_satellite_send`
+
+TODO
+
+## `needs_relay`
+
+TODO
+
+## `schedule_type`
+
+TODO
+
+## `schedule_state`
+
+TODO
+
+## `sent_or_received_off_grid`
+
+TODO
+
+## `date_recovered`
+
+TODO
+
+## `is_time_sensitive`
+
+TODO
+
+## `ck_chat_id`
+
+TODO
+
+## `index_state`
+
+TODO
+
+## `filter_action`
+
+TODO
+
+## `filter_sub_action`
+
+TODO
+
+## `is_preview_sent`
+
+TODO
+
+## `is_preview_delivered`
+
+TODO
+
+## `date_preview_sent`
+
+TODO
+
+## `date_preview_delivered`
+
+TODO
+
+## `date_updated`
+
+TODO
+
+## `retry_count`
+
+TODO
 
 # table `message_attachment_join`
 
@@ -474,10 +1008,13 @@ CREATE TABLE message_attachment_join (
 );
 ```
 
-|Column |Description    |
-|-------|---------------|
-|`message_id`       |Table `message.ROWID`.     |
-|`attachment_id`    |Table `attachment.ROWID`.  |
+## `message_id`
+
+Table `message` column `ROWID`.
+
+## `attachment_id`
+
+Table `attachment` column `ROWID`.
 
 This table records `attachment.ROWID`s in a `message.ROWID`.
 
@@ -502,14 +1039,29 @@ CREATE TABLE sync_chat_slice (
 );
 ```
 
-|Column |Description    |
-|-------|---------------|
-|`service_name`         |TODO   |
-|`ck_record_id`         |TODO   |
-|`filter_action`        |TODO   |
-|`filter_sub_action`    |TODO   |
-|`original_guid`        |TODO   |
-|`chat` |Table `chat.ROWID` |
+## `service_name`
+
+TODO
+
+## `ck_record_id`
+
+TODO
+
+## `filter_action`
+
+TODO
+
+## `filter_sub_action`
+
+TODO
+
+## `original_guid`
+
+TODO
+
+## `chat`
+
+Table `chat` column `ROWID`.
 
 # trigger `after_delete_on_attachment`
 
