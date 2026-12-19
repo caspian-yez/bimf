@@ -1,6 +1,10 @@
 database wechat databases
 =========================
 
+# file `Documents/LocalInfo.data`
+
+Protobuf data of login account info.
+
 # database `Documents/*/DB/WCDB_Contact.sqlite`
 
 The core SQLite database file for contact information.
