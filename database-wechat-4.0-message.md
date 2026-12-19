@@ -144,3 +144,5 @@ Compression type.
 |-----|-----------|
 |0  |uncompressed   |
 |2  |zstd compression, needs dictionary storage for decompression   |
+
+zstd related: https://github.com/BlueMatthew/WechatExporter/issues/202
