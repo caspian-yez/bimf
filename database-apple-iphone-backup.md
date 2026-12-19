@@ -37,3 +37,28 @@ Item type.
 ## `file`
 
 A binary property list, usually an NSKeyedArchiver archive containing per-item metadata rather than the file's contents.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `$archiver` | string | Archiver identifier, typically `"NSKeyedArchiver"` |
+| `$objects` | array | Array of archived objects |
+| `$top` | dict | Root object reference, e.g., `{"root": <ref>}` |
+| `$version` | int | Archive version number |
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `Birth` | date | File creation time (birth time) |
+| `LastModified` | date | Last modification time |
+| `LastStatusChange` | date | Status change time (ctime) |
+| `Size` | int/long | File size in bytes |
+| `InodeNumber` | int | Inode number |
+| `Mode` | int | File mode (permission bits + type) |
+| `UserID` | int | Owner UID |
+| `GroupID` | int | Group GID |
+| `Flags` | int | BSD flags |
+| `LinkCount` | int | Hard link count |
+| `DeviceID` | int | Device ID |
+| `LinkTarget` | string | Symlink target path (symlinks only) |
+| `ExtendedAttributes` | dict | Extended attributes (xattrs) |
+| `Compression` | int | Compression type (0 = uncompressed) |
+| `EncryptionKey` | data | File-level encryption key (if enabled) |
